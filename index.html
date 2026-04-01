@@ -1,49 +1,130 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>Tadabbur</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdullah ibn al-Mubarak</title>
 
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Inter', sans-serif;
-      background: #0F1B3D;
-      color: #F6F1E8;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
+<style>
+body {
+  margin:0;
+  font-family: 'Segoe UI', sans-serif;
+  background:#0F1B3D;
+  color:#F6F1E8;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
 
-    .card {
-      background: #F6F1E8;
-      color: #0F1B3D;
-      padding: 40px;
-      border-radius: 16px;
-      text-align: center;
-      max-width: 500px;
-    }
+.container {
+  width:400px;
+  height:600px;
+  position:relative;
+  overflow:hidden;
+}
 
-    h1 {
-      margin-bottom: 20px;
-    }
+.slide {
+  position:absolute;
+  width:100%;
+  height:100%;
+  padding:40px;
+  box-sizing:border-box;
+  transition:0.5s;
+  opacity:0;
+}
 
-    p {
-      line-height: 1.6;
-    }
-  </style>
+.slide.active {
+  opacity:1;
+}
+
+h1 {
+  font-size:28px;
+  margin-bottom:20px;
+}
+
+p {
+  line-height:1.5;
+}
+
+.buttons {
+  position:absolute;
+  bottom:20px;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+}
+
+button {
+  background:#D4AF64;
+  border:none;
+  padding:10px 20px;
+  border-radius:8px;
+  cursor:pointer;
+}
+</style>
 </head>
 
 <body>
 
-  <div class="card">
-    <h1>Tadabbur</h1>
-    <p>Plateforme de réflexion coranique</p>
-    <p>Ce projet React ne peut pas s'afficher sans serveur.</p>
-    <p>Mais ton design peut être recréé en HTML simple.</p>
+<div class="container">
+
+  <div class="slide active">
+    <h1>Abdullah ibn al-Mubarak</h1>
+    <p>Un homme qui a réuni science, adoration, ascèse et générosité.</p>
   </div>
+
+  <div class="slide">
+    <h1>Origines</h1>
+    <p>Fils d’un homme honnête qui refusait de manger sans permission.</p>
+  </div>
+
+  <div class="slide">
+    <h1>Déclic</h1>
+    <p>Une seule ayah a transformé sa vie et l’a guidé vers Allah.</p>
+  </div>
+
+  <div class="slide">
+    <h1>Science</h1>
+    <p>Un des plus grands savants, maîtrisant hadith et fiqh.</p>
+  </div>
+
+  <div class="slide">
+    <h1>Générosité</h1>
+    <p>Il finançait les étudiants et aidait les pauvres sans compter.</p>
+  </div>
+
+  <div class="slide">
+    <h1>Leçon</h1>
+    <p>Un modèle complet : équilibre entre dunya et akhira.</p>
+  </div>
+
+  <div class="buttons">
+    <button onclick="prev()">⬅</button>
+    <button onclick="next()">➡</button>
+  </div>
+
+</div>
+
+<script>
+let index = 0;
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(i){
+  slides.forEach(s => s.classList.remove("active"));
+  slides[i].classList.add("active");
+}
+
+function next(){
+  index = (index + 1) % slides.length;
+  showSlide(index);
+}
+
+function prev(){
+  index = (index - 1 + slides.length) % slides.length;
+  showSlide(index);
+}
+</script>
 
 </body>
 </html>
